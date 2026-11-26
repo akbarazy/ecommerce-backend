@@ -31,3 +31,5 @@
 ## Fase 8 — *Partial Checkout*
 - Dukung checkout untuk sebagian item yang dipilih di keranjang (tidak harus semua).
 - **Kenapa paling akhir:** Bergantung penuh pada kestabilan keranjang berbasis varian dan pemotongan stok atomik per item di Fase 5.
+
+<br>
