@@ -6,54 +6,45 @@
 - jangan lupa tambahkan implementation tasks untuk fitur partial checkout
 
 # PRODUCT VARIANT
-[✅] membuat ProductOption (opsi dinamis per produk, misal: Size, Color)
-[✅] membuat ProductVariant (sku unik, price, stock, weight, relasi ke Product)
-[✅] membuat pemetaan nilai opsi varian (VariantOption yang menghubungkan ProductVariant dan ProductOption)
-[✅] menyesuaikan Product
-  [✅] menghapus kolom obsolete (stock, price)
-  [✅] menambahkan relasi OneToMany ke ProductOption dan ProductVariant
-[✅] menyesuaikan CartItem dan OrderItem
-  [✅] mengganti relasi dari Product ke ProductVariant
-  [✅] mencatat snapshot nama produk dan atribut varian pada OrderItem
-[✅] membuat ProductOptionRepository
-[✅] membuat ProductVariantRepository (pencarian by SKU, by ProductId, cek duplikasi SKU)
-[✅] menyesuaikan CartItemRepository (query cart berdasarkan userId dan variantId)
-[✅] menyesuaikan OrderItemRepository
-[✅] membuat ProductOptionRequest dan ProductOptionResponse
-[✅] membuat VariantOptionRequest dan VariantOptionResponse
-[✅] membuat ProductVariantRequest dan ProductVariantResponse
-[✅] menyesuaikan ProductRequest
-  [✅] menambahkan validasi @NotEmpty/@Valid untuk daftar opsi dan minimal 1 varian awal
-  [✅] validasi bahwa setiap varian wajib mendefinisikan nilai opsi yang telah didaftarkan
-[✅] menyesuaikan CartItemRequest (productId ✅> variantId)
-[✅] menyesuaikan CartItemResponse, OrderItemResponse, dan ProductResponse
-[✅] menyesuaikan ProductServiceImpl (Create Product flow)
-  [✅] validasi minimal 1 varian dan minimal 1 nilai opsi (Requirement 2)
-  [✅] validasi konsistensi opsi dinamis (Requirement 1)
-  [✅] simpan Product beserta ProductOption dan initial ProductVariant secara transaksional (@Transactional)
-[✅] membuat ProductVariantService & ProductVariantServiceImpl
-  [✅] implementasi addVariantToProduct (validasi SKU unik, kecocokan opsi dinamis dengan opsi produk)
-  [✅] implementasi getVariantsByProductId dan getVariantById
-  [✅] implementasi updateVariant (update harga, stok, SKU, dan kombinasi opsi)
-  [✅] implementasi deleteVariant (validasi agar tidak menghapus varian terakhir jika produk aktif, serta cek keterkaitan dengan order)
-[✅] menyesuaikan CartServiceImpl
-  [✅] validasi ketersediaan stok ProductVariant saat menambahkan atau mengupdate kuantitas keranjang
-[✅] menyesuaikan OrderServiceImpl
-  [✅] validasi ketersediaan stok ProductVariant saat checkout
-  [✅] pengurangan stok pada ProductVariant secara atomik
-[✅] memperbaiki ProductSpecification
-  [✅] pencarian & filter harga (minPrice, maxPrice) melalui join ke ProductVariant (distinct)
-  [✅] filter dinamis berdasarkan atribut/opsi jika diperlukan
-[✅] menyesuaikan AdminProductController (POST /api/admin/products menerima produk + varian awal)
-[✅] membuat AdminProductVariantController
-  [✅] POST /api/admin/products/{productId}/variants (menambah varian susulan)
-  [✅] GET /api/admin/products/{productId}/variants (melihat semua varian produk)
-  [✅] PUT /api/admin/variants/{id} (edit varian & stok)
-  [✅] DELETE /api/admin/variants/{id} (hapus varian)
-[✅] menyesuaikan Public ProductController & CartController
-[✅] mendaftarkan izin akses endpoint admin varian di SecurityConfig (ROLE_ADMIN)
-[✅] memastikan endpoint baca varian publik dapat diakses tanpa autentikasi
-[✅] update unit test yang terdampak (ProductServiceImplTest, AdminProductControllerTest, CartServiceImplTest, OrderServiceImplTest)
-[✅] membuat unit test untuk validasi minimal 1 varian & 1 nilai varian pada CreateProduct
-[✅] membuat unit test untuk ProductVariantService dan AdminProductVariantController
-[✅] integration test alur (Buat Produk ber-Varian > Masuk Keranjang > Validasi Stok > Checkout Order)
+[✅] create ProductOption.java: membuat entitas ProductOption untuk opsi dinamis per produk (misal: Size, Color)
+[✅] create ProductVariant.java: membuat entitas ProductVariant dengan field sku unik, price, stock, weight, imageUrl, serta relasi ke Product
+[✅] create VariantOption.java: membuat entitas VariantOption untuk memetakan nilai opsi varian yang menghubungkan ProductVariant dan ProductOption
+[✅] update Product.java: menghapus kolom obsolete (stock, price) pada entitas Product
+[✅] update Product.java: menambahkan relasi OneToMany ke ProductOption dan ProductVariant
+[✅] update CartItem.java, update OrderItem.java: mengganti relasi dari Product ke ProductVariant
+[✅] update OrderItem.java: menambahkan field dan pencatatan snapshot nama produk serta atribut varian pada OrderItem
+[❎] create ProductOptionRepository.java: membuat repository untuk entitas ProductOption (dihapus karena tidak terpakai; dikelola via cascade Product)
+[✅] create ProductVariantRepository.java: membuat repository ProductVariant dengan query pencarian by SKU, by productId, cek duplikasi SKU, serta increment/decrement stok
+[✅] update CartItemRepository.java: menyesuaikan repository CartItem untuk query berdasarkan userId dan variantId serta pengecekan/penghapusan by variantId
+[✅] update OrderItemRepository.java: menyesuaikan repository OrderItem untuk query dan pengecekan keberadaan item berdasarkan variantId
+[✅] create ProductOptionRequest.java, create ProductOptionResponse.java: membuat DTO request dan response untuk opsi produk
+[✅] create VariantOptionRequest.java, create VariantOptionResponse.java: membuat DTO request dan response untuk nilai opsi varian
+[✅] create ProductVariantRequest.java, create ProductVariantResponse.java: membuat DTO request dan response untuk varian produk
+[✅] create ProductRequest.java: menambahkan validasi @NotEmpty/@Valid untuk daftar opsi dan minimal 1 varian awal
+[✅] create ProductRequest.java: menambahkan validasi bahwa setiap varian wajib mendefinisikan nilai opsi yang telah didaftarkan
+[✅] update CartItemRequest.java: mengganti field productId menjadi variantId pada DTO request keranjang
+[✅] update CartItemResponse.java, update OrderItemResponse.java, update ProductResponse.java: menyesuaikan DTO response keranjang, item pesanan, dan produk agar menyertakan data varian dan opsi
+[✅] update ProductServiceImpl.java: menambahkan validasi minimal 1 varian dan minimal 1 nilai opsi saat pembuatan produk
+[✅] update ProductServiceImpl.java: menambahkan validasi konsistensi opsi dinamis antara opsi produk dan opsi varian
+[✅] update ProductServiceImpl.java: menyimpan Product beserta ProductOption dan initial ProductVariant secara transaksional (@Transactional)
+[✅] create ProductVariantService.java, create ProductVariantServiceImpl.java: mengimplementasikan addVariantToProduct dengan validasi SKU unik dan kecocokan opsi dinamis terhadap opsi produk
+[✅] create ProductVariantService.java, create ProductVariantServiceImpl.java: mengimplementasikan getVariantsByProductId dan getVariantById
+[✅] create ProductVariantService.java, create ProductVariantServiceImpl.java: mengimplementasikan updateVariant untuk memperbarui harga, stok, SKU, dan kombinasi opsi
+[✅] create ProductVariantService.java, create ProductVariantServiceImpl.java: mengimplementasikan deleteVariant dengan validasi agar tidak menghapus varian terakhir dan pengecekan keterkaitan dengan order
+[✅] update CartServiceImpl.java: menambahkan validasi ketersediaan stok ProductVariant saat menambah atau memperbarui kuantitas keranjang
+[✅] update OrderServiceImpl.java: menambahkan validasi ketersediaan stok ProductVariant saat checkout
+[✅] update OrderServiceImpl.java: mengimplementasikan pengurangan stok pada ProductVariant secara atomik
+[✅] update ProductSpecification.java: mengimplementasikan pencarian dan filter harga (minPrice, maxPrice) melalui join ke ProductVariant dengan distinct
+[✅] update ProductSpecification.java: mengimplementasikan filter dinamis berdasarkan atribut/opsi varian
+[✅] update AdminProductController.java: menyesuaikan endpoint admin produk (POST /api/admin/products menerima produk beserta opsi dan varian awal)
+[✅] create AdminProductVariantController.java: menambahkan endpoint POST /api/admin/products/{productId}/variants untuk menambah varian susulan
+[✅] create AdminProductVariantController.java: menambahkan endpoint GET /api/admin/products/{productId}/variants untuk melihat semua varian produk
+[✅] create AdminProductVariantController.java: menambahkan endpoint PUT /api/admin/variants/{id} untuk mengedit varian dan stok
+[✅] create AdminProductVariantController.java: menambahkan endpoint DELETE /api/admin/variants/{id} untuk menghapus varian
+[✅] update ProductController.java, update CartController.java: menyesuaikan endpoint publik produk untuk membaca varian serta memastikan endpoint keranjang kompatibel dengan variantId
+[✅] update SecurityConfig.java: mendaftarkan izin akses endpoint admin varian (/api/admin/products/*/variants/** dan /api/admin/variants/**) dengan ROLE_ADMIN
+[✅] update SecurityConfig.java: memastikan endpoint baca varian publik (/api/products/*/variants dan /api/products/variants/*) dapat diakses tanpa autentikasi
+[✅] update ProductServiceImplTest.java, update AdminProductControllerTest.java, create CartServiceImplTest.java, create OrderServiceImplTest.java: memperbarui dan membuat unit test yang terdampak perubahan ke ProductVariant
+[✅] create ProductRequestTest.java, update ProductServiceImplTest.java: membuat unit test untuk validasi minimal 1 varian dan minimal 1 nilai opsi/varian pada CreateProduct
+[✅] create ProductVariantServiceImplTest.java, create AdminProductVariantControllerTest.java: membuat unit test untuk ProductVariantServiceImpl dan AdminProductVariantController
+[✅] create ProductVariantOrderFlowIntegrationTest.java: membuat integration test alur end-to-end (Buat Produk ber-Varian > Masuk Keranjang > Validasi Stok > Checkout Order)
